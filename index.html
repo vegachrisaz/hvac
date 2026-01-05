@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HVAC Practice Quiz</title>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .quiz-container {
+    background: #020617;
+    width: 100%;
+    max-width: 600px;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.4);
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .question {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+  }
+
+  .answers button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #1e293b;
+    color: #e5e7eb;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background .2s;
+  }
+
+  .answers button:hover {
+    background: #334155;
+  }
+
+  .answers button.correct {
+    background: #15803d;
+  }
+
+  .answers button.wrong {
+    background: #b91c1c;
+  }
+
+  .footer {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+  <h1>HVAC Practice Quiz</h1>
+
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+  </div>
+
+  <div id="result" class="hidden footer"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    "question": "What is the primary function of a refrigeration cycle in a cooling system?",
+    "answers": [
+      "To maintain the same temperature inside and outside",
+      "To transfer heat from a low-temperature area to a high-temperature area",
+      "To circulate air in the system",
+      "To remove moisture from the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the most common refrigerant used in air conditioning systems today?",
+    "answers": [
+      "R-12",
+      "R-22",
+      "R-410A",
+      "R-134a"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In refrigeration, what is the function of an expansion valve?",
+    "answers": [
+      "To increase the pressure of the refrigerant",
+      "To reduce the temperature of the refrigerant",
+      "To allow the refrigerant to expand and cool",
+      "To circulate the refrigerant through the coils"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the ideal pressure for R-22 refrigerant in a typical refrigeration system?",
+    "answers": [
+      "25-40 psi",
+      "50-60 psi",
+      "100-120 psi",
+      "150-200 psi"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of the condenser in a refrigeration system?",
+    "answers": [
+      "To absorb heat from the environment",
+      "To convert refrigerant vapor into liquid",
+      "To circulate refrigerant through the evaporator",
+      "To expand the refrigerant"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following refrigerants is classified as an ozone-depleting substance?",
+    "answers": [
+      "R-410A",
+      "R-12",
+      "R-134a",
+      "R-22"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is a sign of a refrigerant leak in a cooling system?",
+    "answers": [
+      "Increased operating temperature",
+      "Reduced cooling capacity",
+      "Increased compressor pressure",
+      "Increased humidity in the environment"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of the evaporator in a refrigeration system?",
+    "answers": [
+      "To compress refrigerant gas",
+      "To convert liquid refrigerant into gas",
+      "To filter the air",
+      "To pump refrigerant through the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What should be done if a compressor in a refrigeration system is operating but the system isn't cooling effectively?",
+    "answers": [
+      "Check for refrigerant leaks",
+      "Replace the compressor",
+      "Add oil to the compressor",
+      "Replace the condenser coil"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which of the following is a common cause of compressor failure in refrigeration systems?",
+    "answers": [
+      "Overheating",
+      "Low humidity",
+      "Excessive refrigerant charge",
+      "Insufficient air circulation"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the term \"superheating\" refer to in a refrigeration system?",
+    "answers": [
+      "The temperature of the refrigerant drops below freezing",
+      "The refrigerant absorbs heat in the condenser",
+      "The refrigerant temperature rises above its boiling point",
+      "The refrigerant becomes solid"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In a refrigeration cycle, what happens at the expansion valve?",
+    "answers": [
+      "The refrigerant is compressed",
+      "The refrigerant is cooled",
+      "The refrigerant is expanded and cooled",
+      "The refrigerant evaporates"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which component prevents liquid refrigerant from entering the compressor?",
+    "answers": [
+      "Suction line",
+      "Expansion valve",
+      "Accumulator",
+      "Condenser coil"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the main purpose of the receiver/dryer in a refrigeration system?",
+    "answers": [
+      "To filter out moisture and contaminants",
+      "To circulate refrigerant through the system",
+      "To regulate refrigerant flow",
+      "To increase refrigerant pressure"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How does a refrigeration system typically regulate its temperature?",
+    "answers": [
+      "By controlling the speed of the compressor",
+      "By adjusting the expansion valve",
+      "By controlling the condenser fan speed",
+      "By turning the compressor on and off"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What does the \"low-pressure side\" of a refrigeration system refer to?",
+    "answers": [
+      "The evaporator",
+      "The compressor",
+      "The condenser",
+      "The expansion valve"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which of the following is a symptom of a dirty condenser coil in a refrigeration system?",
+    "answers": [
+      "Reduced refrigerant pressure",
+      "Increased cooling capacity",
+      "Higher discharge temperature",
+      "Low suction pressure"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following refrigerants is considered non-ozone depleting?",
+    "answers": [
+      "R-22",
+      "R-410A",
+      "R-12",
+      "R-11"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main function of an accumulator in a refrigeration system?",
+    "answers": [
+      "To collect excess refrigerant",
+      "To store refrigerant when the system is off",
+      "To prevent liquid refrigerant from entering the compressor",
+      "To control refrigerant pressure"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What would be the most likely effect of using too much refrigerant in a refrigeration system?",
+    "answers": [
+      "Increased compressor efficiency",
+      "Increased energy consumption",
+      "Reduced cooling capacity",
+      "Freezing of the evaporator coil"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the most common method used to check for refrigerant leaks in a system?",
+    "answers": [
+      "Using a digital thermometer",
+      "Using a vacuum pump",
+      "Using a leak detector or soap solution",
+      "Using a refrigerant recovery machine"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is \"subcooling\" in a refrigeration system?",
+    "answers": [
+      "A process of cooling the refrigerant below its saturation temperature",
+      "The process of compressing the refrigerant further",
+      "A method of heating the refrigerant before it enters the evaporator",
+      "The refrigerant temperature at the expansion valve"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In a refrigeration system, what type of valve is typically used to regulate refrigerant flow into the evaporator coil?",
+    "answers": [
+      "Ball valve",
+      "Expansion valve",
+      "Pressure relief valve",
+      "Check valve"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What happens to the pressure and temperature of a refrigerant as it passes through the compressor?",
+    "answers": [
+      "Both pressure and temperature decrease",
+      "Pressure decreases, but temperature increases",
+      "Both pressure and temperature increase",
+      "Pressure increases, but temperature decreases"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary purpose of the suction line in a refrigeration system?",
+    "answers": [
+      "To supply refrigerant to the compressor",
+      "To remove heat from the refrigerant",
+      "To circulate refrigerant through the evaporator",
+      "To bring low-pressure refrigerant vapor from the evaporator to the compressor"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Which of the following would be the most likely cause of an ice buildup on the evaporator coil?",
+    "answers": [
+      "Low refrigerant charge",
+      "High refrigerant charge",
+      "High air circulation",
+      "Low air temperature"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the purpose of a refrigerant recovery system?",
+    "answers": [
+      "To store refrigerant for reuse",
+      "To pressurize refrigerant in the system",
+      "To remove refrigerant from a system during maintenance or repair",
+      "To clean the refrigerant in the system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical operating pressure for the high side of an R-410A refrigeration system?",
+    "answers": [
+      "150-200 psi",
+      "200-300 psi",
+      "250-350 psi",
+      "300-400 psi"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of the \"pressure switch\" in a refrigeration system?",
+    "answers": [
+      "To monitor refrigerant flow",
+      "To prevent the compressor from overloading",
+      "To control the temperature of the evaporator coil",
+      "To maintain a set pressure for refrigerant"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary characteristic of a \"positive pressure\" refrigeration system?",
+    "answers": [
+      "It operates with refrigerant at negative pressure",
+      "It has pressure inside the system higher than atmospheric pressure",
+      "It operates without the need for compressors",
+      "It does not use refrigerant"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary function of an air conditioning system?",
+    "answers": [
+      "To filter out contaminants from the air",
+      "To heat the air in a building",
+      "To remove heat from the air and lower its temperature",
+      "To increase humidity in the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following components in an air conditioning system is responsible for absorbing heat from the air inside a building?",
+    "answers": [
+      "Condenser coil",
+      "Expansion valve",
+      "Evaporator coil",
+      "Compressor"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical refrigerant used in modern air conditioning systems?",
+    "answers": [
+      "R-12",
+      "R-22",
+      "R-410A",
+      "R-134a"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which part of an air conditioning system is responsible for increasing the pressure of the refrigerant?",
+    "answers": [
+      "Expansion valve",
+      "Condenser coil",
+      "Evaporator coil",
+      "Compressor"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the primary purpose of the condenser coil in an air conditioning system?",
+    "answers": [
+      "To cool the refrigerant and turn it into a gas",
+      "To circulate the refrigerant throughout the system",
+      "To release heat from the refrigerant to the outside air",
+      "To expand and cool the refrigerant"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "If an air conditioning system is not cooling effectively, which component should be checked for potential issues first?",
+    "answers": [
+      "Expansion valve",
+      "Evaporator coil",
+      "Air filter",
+      "Compressor"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of the expansion valve in an air conditioning system?",
+    "answers": [
+      "To compress refrigerant",
+      "To regulate the flow of refrigerant into the evaporator coil",
+      "To cool the refrigerant",
+      "To increase the refrigerant pressure"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What can happen if an air conditioning system is overcharged with refrigerant?",
+    "answers": [
+      "It will increase the cooling efficiency",
+      "It will cause the compressor to fail",
+      "It will reduce the system's operating pressure",
+      "It will improve airflow through the coils"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common sign that the air conditioning system is low on refrigerant?",
+    "answers": [
+      "The compressor is making a loud noise",
+      "The evaporator coil is frozen",
+      "The outdoor unit is too hot",
+      "The system is blowing warm air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does an air conditioner dehumidify the air?",
+    "answers": [
+      "By releasing moisture into the air",
+      "By collecting moisture from the indoor air through condensation",
+      "By increasing the humidity level in the system",
+      "By lowering the temperature of the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is a possible cause of short cycling in an air conditioning system?",
+    "answers": [
+      "Low refrigerant levels",
+      "Dirty evaporator coil",
+      "Thermostat set too low",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What type of air filter is commonly used in air conditioning systems?",
+    "answers": [
+      "HEPA filter",
+      "Carbon filter",
+      "Pleated filter",
+      "UV filter"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the effect of increased ambient temperature on the efficiency of an air conditioning system?",
+    "answers": [
+      "It decreases efficiency",
+      "It increases efficiency",
+      "It has no effect",
+      "It makes the system run cooler"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is \"superheating\" in an air conditioning system?",
+    "answers": [
+      "Cooling the refrigerant to a temperature below its boiling point",
+      "Heating the refrigerant above its boiling point",
+      "Increasing the pressure of the refrigerant in the evaporator coil",
+      "Absorbing moisture from the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the most common type of air conditioning system used in residential buildings?",
+    "answers": [
+      "Split-system air conditioners",
+      "Packaged air conditioners",
+      "Window air conditioners",
+      "Evaporative coolers"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What happens if an air conditioning system is undersized for a building?",
+    "answers": [
+      "It will consume less energy",
+      "It will not cool the space effectively",
+      "It will cool the space too quickly",
+      "It will overheat"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of a thermostat in an air conditioning system?",
+    "answers": [
+      "To regulate refrigerant flow",
+      "To control the temperature by turning the system on and off",
+      "To increase pressure within the evaporator coil",
+      "To remove moisture from the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the effect of a clogged air filter on an air conditioning system?",
+    "answers": [
+      "It reduces airflow, causing the system to overheat",
+      "It increases the cooling efficiency",
+      "It improves indoor air quality",
+      "It helps the system run quieter"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the ideal temperature setting for a residential air conditioner?",
+    "answers": [
+      "65\u00b0F",
+      "70\u00b0F",
+      "78\u00b0F",
+      "85\u00b0F"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "How does an air conditioning system remove moisture from the air?",
+    "answers": [
+      "Through the evaporator coil, where moisture condenses into water",
+      "By circulating air through the condenser coil",
+      "By increasing the temperature of the refrigerant",
+      "By using a humidifier built into the system"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the primary purpose of a suction line in an air conditioning system?",
+    "answers": [
+      "To transport the high-pressure refrigerant to the condenser",
+      "To carry low-pressure refrigerant vapor from the evaporator to the compressor",
+      "To remove heat from the refrigerant",
+      "To increase refrigerant pressure"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which type of air conditioning system is typically used in larger commercial buildings?",
+    "answers": [
+      "Split-system air conditioner",
+      "Packaged unit air conditioner",
+      "Window unit air conditioner",
+      "Evaporative cooler"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the \"SEER\" rating stand for in air conditioning systems?",
+    "answers": [
+      "Standard Efficiency Energy Rating",
+      "Seasonal Energy Efficiency Ratio",
+      "Super Efficiency Energy Rating",
+      "System Efficiency Energy Rating"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What can happen if the refrigerant charge is too low in an air conditioning system?",
+    "answers": [
+      "The system will operate normally",
+      "The system will freeze up",
+      "The air will get colder faster",
+      "The compressor will run more efficiently"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main advantage of a variable-speed compressor in an air conditioning system?",
+    "answers": [
+      "It provides lower cooling capacity",
+      "It reduces energy consumption by adjusting speed to meet cooling demand",
+      "It increases the refrigerant pressure",
+      "It requires less maintenance"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What happens if the air conditioning system's condenser coil is blocked or dirty?",
+    "answers": [
+      "The compressor will run more efficiently",
+      "The system will release more cold air",
+      "The system will overheat and lose cooling capacity",
+      "The evaporator coil will freeze"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of the refrigerant in an air conditioning system?",
+    "answers": [
+      "To heat the air",
+      "To absorb and release heat through the system",
+      "To increase air circulation",
+      "To remove dust and particles from the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical outdoor unit of an air conditioning system called?",
+    "answers": [
+      "Expansion valve",
+      "Condenser unit",
+      "Compressor unit",
+      "Evaporator unit"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of a \"cooling tower\" in large commercial or industrial air conditioning systems?",
+    "answers": [
+      "To increase the system's cooling efficiency",
+      "To filter the air before it enters the system",
+      "To store refrigerant during low usage",
+      "To compress the refrigerant before entering the evaporator coil"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which factor has the greatest effect on the efficiency of an air conditioning system?",
+    "answers": [
+      "The size of the system",
+      "The refrigerant used",
+      "The cleanliness of the evaporator and condenser coils",
+      "The color of the indoor unit"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the main function of a warm air heating system?",
+    "answers": [
+      "To remove heat from a building",
+      "To circulate cool air",
+      "To heat and circulate warm air throughout a space",
+      "To purify the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of the furnace in a warm air heating system?",
+    "answers": [
+      "To circulate warm air",
+      "To filter the air",
+      "To heat the air by burning fuel or using electricity",
+      "To remove moisture from the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In a forced air heating system, what component is responsible for distributing warm air throughout the building?",
+    "answers": [
+      "Air handler",
+      "Heat exchanger",
+      "Blower fan",
+      "Thermostat"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the most common fuel used in residential warm air heating systems?",
+    "answers": [
+      "Electricity",
+      "Coal",
+      "Natural gas",
+      "Solar energy"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary purpose of the heat exchanger in a furnace?",
+    "answers": [
+      "To circulate warm air",
+      "To heat the air by transferring heat from the combustion process",
+      "To filter the air",
+      "To monitor the temperature of the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the thermostat do in a warm air heating system?",
+    "answers": [
+      "Heats the air",
+      "Circulates the warm air",
+      "Measures the temperature and regulates the system based on the desired setting",
+      "Filters the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is a common issue that may occur if a warm air heating system is not properly maintained?",
+    "answers": [
+      "Reduced airflow",
+      "Increased cooling efficiency",
+      "Excessive refrigerant pressure",
+      "Decreased humidity in the air"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a common safety feature found in modern gas furnaces?",
+    "answers": [
+      "Oxygen sensor",
+      "Flame sensor",
+      "Carbon monoxide detector",
+      "Pressure regulator"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What could be the result of having a furnace that is too large for a building?",
+    "answers": [
+      "It may overheat the space",
+      "It will operate more efficiently",
+      "It may cause inadequate heating",
+      "It will cool the air too quickly"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the purpose of an air filter in a warm air heating system?",
+    "answers": [
+      "To increase the airflow",
+      "To purify the air by trapping dust, dirt, and debris",
+      "To measure the temperature of the air",
+      "To regulate fuel consumption"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the common temperature range for the air produced by a warm air heating system?",
+    "answers": [
+      "50-60\u00b0F",
+      "70-80\u00b0F",
+      "120-130\u00b0F",
+      "160-180\u00b0F"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What happens to the efficiency of a warm air heating system if the air ducts are poorly insulated or leaky?",
+    "answers": [
+      "The system becomes more efficient",
+      "The system loses heat, making it less efficient",
+      "The air temperature remains constant",
+      "The system uses less energy"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does a \"two-stage\" furnace mean?",
+    "answers": [
+      "The furnace has two burners to increase heating capacity",
+      "The furnace can operate at two different heat levels for better efficiency",
+      "The furnace has two different air filter settings",
+      "The furnace uses two types of fuel"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of the blower motor in a warm air heating system?",
+    "answers": [
+      "To circulate the warm air throughout the building",
+      "To ignite the furnace",
+      "To cool the air",
+      "To filter the air"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In a warm air heating system, what is the most common cause of a furnace failing to start?",
+    "answers": [
+      "Broken blower fan",
+      "Clogged air filter",
+      "Dirty burner",
+      "Malfunctioning thermostat"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the primary purpose of a contactor in an air conditioning system?",
+    "answers": [
+      "To control the fan speed",
+      "To regulate refrigerant flow",
+      "To switch electrical power to the compressor and fan",
+      "To measure temperature in the system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the function of a capacitor in an air conditioning system?",
+    "answers": [
+      "To start the compressor",
+      "To regulate voltage to the motor",
+      "To store and release electrical energy to start and run motors",
+      "To filter the electrical current"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What happens if the motor windings are damaged in an air conditioning system?",
+    "answers": [
+      "The system will operate at a higher efficiency",
+      "The motor will continue to run without any issues",
+      "The motor may overheat and fail to start",
+      "The system will stop cooling the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following is a common cause of a motor overheating in an air conditioning system?",
+    "answers": [
+      "Low refrigerant levels",
+      "High ambient temperature",
+      "Dirty air filters or blocked airflow",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the purpose of a thermal overload protector in an air conditioning motor?",
+    "answers": [
+      "To increase the motor\u2019s efficiency",
+      "To protect the motor from damage caused by excessive heat",
+      "To monitor the motor's energy usage",
+      "To regulate the refrigerant flow"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "In an air conditioning system, what does a relay do?",
+    "answers": [
+      "It controls the flow of refrigerant",
+      "It regulates fan speed",
+      "It switches the compressor on and off",
+      "It monitors the refrigerant pressure"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of a blower motor in an air conditioning system?",
+    "answers": [
+      "To circulate refrigerant through the system",
+      "To push heated air through the ducts",
+      "To circulate air through the evaporator coil and ducts",
+      "To filter the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical voltage used to operate most air conditioning motors?",
+    "answers": [
+      "12 volts",
+      "110-120 volts",
+      "220-240 volts",
+      "480 volts"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of a fan motor in an air conditioning system?",
+    "answers": [
+      "To circulate warm air through the system",
+      "To start the compressor",
+      "To circulate cool air through the system",
+      "To monitor refrigerant levels"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does a speed control in a blower motor do?",
+    "answers": [
+      "Increases the temperature of the air",
+      "Adjusts the amount of refrigerant flowing through the system",
+      "Controls the speed at which the blower fan operates",
+      "Turns the compressor on and off"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "If an air conditioning motor is running but the system is not cooling, what could be the likely cause?",
+    "answers": [
+      "Low refrigerant charge",
+      "A malfunctioning fan motor",
+      "A clogged air filter",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What does the \"run\" capacitor in a motor do?",
+    "answers": [
+      "Helps start the motor by providing a boost of power",
+      "Stores energy for the motor's operation",
+      "Regulates the motor\u2019s energy consumption",
+      "Provides the necessary power to run the motor continuously"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the most common cause of motor failure in air conditioning systems?",
+    "answers": [
+      "Overheating",
+      "Excessive humidity",
+      "Low refrigerant levels",
+      "Incorrect thermostat settings"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In an air conditioning system, what is the purpose of a high-pressure switch?",
+    "answers": [
+      "To regulate refrigerant flow",
+      "To monitor the temperature of the air",
+      "To prevent the compressor from operating under unsafe high pressure conditions",
+      "To control the fan speed"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary purpose of a fan relay in an air conditioning system?",
+    "answers": [
+      "To control the compressor's operation",
+      "To control the speed of the fan motor",
+      "To switch the fan on and off based on the system's demand",
+      "To regulate refrigerant flow"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What could cause an air conditioning system's blower motor to run continuously?",
+    "answers": [
+      "A malfunctioning thermostat",
+      "A clogged filter",
+      "A faulty capacitor",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the main function of a thermal expansion valve (TXV) in an air conditioning system?",
+    "answers": [
+      "To monitor refrigerant temperature",
+      "To adjust the flow of refrigerant into the evaporator coil",
+      "To control the refrigerant pressure in the system",
+      "To control the speed of the compressor"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the role of a pressure switch in an air conditioning system?",
+    "answers": [
+      "To regulate refrigerant flow",
+      "To ensure that the compressor operates within safe pressure limits",
+      "To control fan speed",
+      "To measure refrigerant temperature"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What type of motor is most commonly used for the fan in air conditioning systems?",
+    "answers": [
+      "Induction motor",
+      "Synchronous motor",
+      "Stepper motor",
+      "Brushless DC motor"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "If an air conditioning system's capacitor is faulty, what could be the likely result?",
+    "answers": [
+      "The compressor will start but fail to run efficiently",
+      "The blower motor will overheat",
+      "The system will not turn on",
+      "The system will produce excess humidity"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "How does a variable-speed motor benefit an air conditioning system?",
+    "answers": [
+      "By reducing the energy consumption",
+      "By allowing the system to operate at a constant speed",
+      "By increasing the fan's air circulation",
+      "By boosting the system's cooling power"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the primary function of a low-pressure switch in an air conditioning system?",
+    "answers": [
+      "To regulate the refrigerant flow",
+      "To monitor the compressor speed",
+      "To shut off the compressor if refrigerant pressure is too low",
+      "To control the speed of the fan motor"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does the term \"locked rotor\" refer to in an air conditioning motor?",
+    "answers": [
+      "The motor is running normally",
+      "The motor is overheated",
+      "The motor rotor is unable to start due to a mechanical or electrical fault",
+      "The motor is operating at high speed"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is a \"dual capacitor\" in an air conditioning system?",
+    "answers": [
+      "A capacitor that operates two fan motors",
+      "A capacitor that combines start and run functions for both the compressor and fan motor",
+      "A capacitor that stores excess refrigerant",
+      "A capacitor used for controlling fan speed"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the \u201crun\u201d capacitor in an air conditioning motor do?",
+    "answers": [
+      "Helps start the motor",
+      "Regulates the flow of electricity to the motor",
+      "Maintains a steady supply of electricity to keep the motor running",
+      "Prevents the motor from overheating"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What can be the cause of a humming air conditioning motor that doesn't start?",
+    "answers": [
+      "A short circuit in the system",
+      "A faulty capacitor",
+      "A clogged air filter",
+      "Insufficient refrigerant levels"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does a thermal overload protector protect a motor in an air conditioning system?",
+    "answers": [
+      "By adjusting the fan speed",
+      "By reducing the voltage to the motor",
+      "By disconnecting the motor when it overheats",
+      "By increasing the refrigerant pressure"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does a defrost timer in a heat pump system control?",
+    "answers": [
+      "The fan speed",
+      "The duration of the defrost cycle",
+      "The refrigerant flow",
+      "The thermostat settings"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main advantage of using a soft start motor in an air conditioning system?",
+    "answers": [
+      "It allows the motor to operate at full speed immediately",
+      "It reduces energy consumption by starting slowly",
+      "It increases the refrigerant flow",
+      "It increases the cooling capacity"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary function of a boiler in an HVAC system?",
+    "answers": [
+      "To cool the air in a building",
+      "To circulate warm water through the heating system",
+      "To provide ventilation to the space",
+      "To filter the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main advantage of using a condensing boiler?",
+    "answers": [
+      "Higher energy efficiency",
+      "Lower water temperature",
+      "Lower installation costs",
+      "No need for regular maintenance"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the most common fuel used in residential boilers?",
+    "answers": [
+      "Natural gas",
+      "Propane",
+      "Coal",
+      "Electricity"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the pressure relief valve in a boiler do?",
+    "answers": [
+      "Increases system pressure",
+      "Regulates water flow",
+      "Relieves excess pressure to prevent system failure",
+      "Filters out impurities from the water"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What could be the result of a malfunctioning expansion tank in a boiler system?",
+    "answers": [
+      "Low water pressure",
+      "Excessive system pressure",
+      "Increased energy consumption",
+      "Decreased water flow rate"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of a hot water boiler\u2019s circulator pump?",
+    "answers": [
+      "To regulate water temperature",
+      "To circulate water throughout the system",
+      "To remove air from the system",
+      "To filter out impurities from the water"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common indication that a boiler is overheating?",
+    "answers": [
+      "Reduced water flow",
+      "Unusual noises such as banging or whistling",
+      "Excessive heat output",
+      "No heat being produced"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the ideal operating pressure for a typical residential boiler?",
+    "answers": [
+      "1 to 1.5 bar",
+      "2 to 3 bar",
+      "3 to 4 bar",
+      "5 to 6 bar"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a common method for venting the exhaust gases from a boiler?",
+    "answers": [
+      "Through a chimney",
+      "Through a duct to the outside",
+      "Through a vent pipe connected to the furnace",
+      "All of the above"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What can cause the buildup of sediment in a boiler?",
+    "answers": [
+      "Poor water treatment",
+      "Excessive water flow",
+      "Regular maintenance",
+      "Low pressure settings"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the function of the boiler\u2019s thermostat?",
+    "answers": [
+      "To regulate water pressure",
+      "To measure and control the temperature of the water or steam",
+      "To filter the air entering the boiler",
+      "To regulate fuel consumption"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the term \"combustion efficiency\" refer to in a boiler?",
+    "answers": [
+      "The amount of water being heated",
+      "The efficiency of the boiler in producing steam",
+      "The percentage of fuel converted to heat energy",
+      "The amount of heat lost to the environment"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of a boiler feedwater treatment system?",
+    "answers": [
+      "To remove excess pressure from the system",
+      "To prevent corrosion and scaling inside the boiler",
+      "To control the temperature of the water",
+      "To remove impurities from the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the most likely cause of a boiler making a \"kettling\" noise?",
+    "answers": [
+      "Excessive pressure",
+      "Air in the system",
+      "Sediment buildup or limescale",
+      "Overheating"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does \"frost protection\" do in an outdoor boiler unit?",
+    "answers": [
+      "Prevents the boiler from overheating in cold weather",
+      "Protects the boiler from freezing during winter months",
+      "Regulates the fuel usage based on outside temperatures",
+      "Protects the boiler from airlock issues"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main purpose of a blow-off valve in a boiler?",
+    "answers": [
+      "To maintain water temperature",
+      "To relieve excess pressure",
+      "To expel sediment and debris from the boiler",
+      "To increase boiler efficiency"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the function of a flue in a boiler system?",
+    "answers": [
+      "To circulate water through the system",
+      "To vent exhaust gases outside the building",
+      "To store the heat generated by the boiler",
+      "To regulate the fuel input"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical range for the operating temperature of a hot water boiler?",
+    "answers": [
+      "130\u00b0F - 160\u00b0F",
+      "160\u00b0F - 180\u00b0F",
+      "180\u00b0F - 200\u00b0F",
+      "200\u00b0F - 220\u00b0F"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of an air vent valve in a boiler system?",
+    "answers": [
+      "To remove excess water",
+      "To release trapped air from the system",
+      "To control the water flow rate",
+      "To increase system pressure"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common cause of boiler system failures during winter?",
+    "answers": [
+      "Low water pressure",
+      "Low refrigerant levels",
+      "Frozen water supply pipes",
+      "Excessive fuel consumption"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the function of a steam trap in a steam boiler?",
+    "answers": [
+      "To filter impurities from the steam",
+      "To maintain proper pressure levels",
+      "To remove condensate from the steam system",
+      "To regulate the temperature of the steam"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary function of a burner in a gas-fired boiler?",
+    "answers": [
+      "To circulate water through the boiler",
+      "To ignite the fuel and generate heat",
+      "To regulate the temperature of the boiler",
+      "To expel exhaust gases from the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the \"stack temperature\" refer to in a boiler system?",
+    "answers": [
+      "The temperature of the steam produced",
+      "The temperature of the water inside the boiler",
+      "The temperature of the flue gases exiting the system",
+      "The temperature of the air entering the system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical pressure range for a residential steam boiler?",
+    "answers": [
+      "5-10 psi",
+      "15-30 psi",
+      "30-50 psi",
+      "50-80 psi"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does a \"fire tube\" boiler consist of?",
+    "answers": [
+      "A boiler with multiple heating coils",
+      "A boiler where the water flows inside tubes surrounded by hot gases",
+      "A boiler that uses steam to power turbines",
+      "A boiler with an electric heating element"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does a pressure gauge function in a boiler system?",
+    "answers": [
+      "It measures the temperature of the water",
+      "It monitors the fuel consumption",
+      "It shows the pressure of the water or steam in the system",
+      "It controls the speed of the burner"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of the sight glass on a boiler?",
+    "answers": [
+      "To measure the fuel level",
+      "To observe the water level in the boiler",
+      "To monitor the exhaust gases",
+      "To measure steam temperature"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is a sign that the boiler\u2019s combustion process may be inefficient?",
+    "answers": [
+      "Low fuel consumption",
+      "High flue gas temperature",
+      "Increased water flow",
+      "Consistent steam pressure"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What could cause a boiler to short cycle, turning on and off frequently?",
+    "answers": [
+      "High pressure",
+      "A malfunctioning thermostat",
+      "A clogged air vent",
+      "Excessive fuel consumption"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the term \"superheated steam\" mean in a boiler system?",
+    "answers": [
+      "Steam that is at the maximum pressure",
+      "Steam that is above its boiling point but still in the gas phase",
+      "Steam that is saturated with water vapor",
+      "Steam that has been filtered for purity"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary purpose of ventilation in an HVAC system?",
+    "answers": [
+      "To reduce energy consumption",
+      "To circulate cool air throughout the building",
+      "To remove indoor air pollutants and maintain air quality",
+      "To control temperature and humidity levels"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the difference between natural ventilation and mechanical ventilation?",
+    "answers": [
+      "Natural ventilation uses fans to circulate air, while mechanical ventilation relies on natural airflow",
+      "Natural ventilation uses windows or vents for airflow, while mechanical ventilation uses fans and mechanical systems",
+      "Natural ventilation is energy-intensive, while mechanical ventilation is energy- efficient",
+      "There is no difference between the two"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is a benefit of an energy recovery ventilator (ERV)?",
+    "answers": [
+      "It increases indoor humidity",
+      "It reduces energy usage by exchanging heat and moisture between incoming and outgoing air",
+      "It lowers the operating pressure in the duct system",
+      "It only works in cooling mode"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the minimum ventilation rate for a residential building typically based on?",
+    "answers": [
+      "The number of windows in the building",
+      "The square footage of the building",
+      "The number of occupants and the size of the living space",
+      "The building\u2019s insulation levels"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In a commercial building, what is the primary concern when designing a ventilation system?",
+    "answers": [
+      "The color of the ducts",
+      "The cost of the equipment",
+      "The air exchange rate and air quality",
+      "The location of the HVAC unit"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following is typically used to prevent backdrafts in a mechanical ventilation system?",
+    "answers": [
+      "A damper",
+      "A fan coil unit",
+      "An air purifier",
+      "An evaporator coil"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the term \"air exchange rate\" refer to in ventilation?",
+    "answers": [
+      "The speed at which air moves through the ducts",
+      "The number of times the air in a room is replaced with fresh air within an hour",
+      "The temperature difference between incoming and outgoing air",
+      "The amount of moisture removed from the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which type of ventilation system uses exhaust fans to remove stale air while allowing fresh air to enter the building?",
+    "answers": [
+      "Balanced ventilation",
+      "Exhaust-only ventilation",
+      "Supply-only ventilation",
+      "Mechanical ventilation"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of an air filter in a ventilation system?",
+    "answers": [
+      "To circulate fresh air throughout the building",
+      "To reduce noise from the ventilation system",
+      "To remove dust, pollen, and other particles from the air",
+      "To regulate the temperature of the air"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is one of the main benefits of using a supply-only ventilation system?",
+    "answers": [
+      "It requires no electricity to operate",
+      "It maintains positive pressure in the building, preventing infiltration of outdoor pollutants",
+      "It is the most cost-effective system",
+      "It automatically adjusts air exchange based on indoor conditions"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the recommended air change rate for a typical office space?",
+    "answers": [
+      "1-2 changes per hour",
+      "4-6 changes per hour",
+      "10-12 changes per hour",
+      "15-20 changes per hour"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a key consideration when sizing the ventilation system for a building?",
+    "answers": [
+      "The building's age",
+      "The geographical location",
+      "The number of air handlers needed",
+      "The building\u2019s occupancy load and usage patterns"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the purpose of a return air duct in a ventilation system?",
+    "answers": [
+      "To supply fresh outdoor air to the building",
+      "To remove stale air and circulate it back into the HVAC system",
+      "To regulate the temperature of incoming air",
+      "To filter and purify the air before it enters the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is the primary goal of ventilation in a high-humidity environment, such as a bathroom or kitchen?",
+    "answers": [
+      "To reduce humidity and prevent mold growth",
+      "To increase the temperature of the space",
+      "To filter out cooking odors",
+      "To circulate cool air into the space"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the term \"ventilation rate\" refer to in a building?",
+    "answers": [
+      "The total volume of air supplied to the system per day",
+      "The frequency at which the HVAC system turns on and off",
+      "The rate at which fresh air is introduced into the building",
+      "The amount of refrigerant used in the air conditioning system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary function of an evaporative cooler?",
+    "answers": [
+      "To increase humidity",
+      "To cool the air by using water evaporation",
+      "To filter dust from the air",
+      "To circulate warm air throughout the building"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is the main advantage of using an evaporative cooler over an air conditioner?",
+    "answers": [
+      "It requires less maintenance",
+      "It uses less electricity and is more energy-efficient",
+      "It cools the air more effectively",
+      "It works in humid environments"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "In which type of climate are evaporative coolers most effective?",
+    "answers": [
+      "High humidity",
+      "Low humidity",
+      "Tropical climates",
+      "Cold climates"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical water consumption rate for an evaporative cooler?",
+    "answers": [
+      "Very low compared to air conditioners",
+      "Very high, as it constantly uses water to cool the air",
+      "None, as evaporative coolers use only air",
+      "The same as an air conditioner"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What component in an evaporative cooler is responsible for cooling the air?",
+    "answers": [
+      "The compressor",
+      "The cooling pads",
+      "The condenser",
+      "The expansion valve"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What happens if an evaporative cooler is used in a high-humidity environment?",
+    "answers": [
+      "It will increase the humidity to uncomfortable levels",
+      "It will cool the air more effectively",
+      "It will operate more efficiently",
+      "It will reduce the effectiveness of the cooling process"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the most common type of evaporative cooler used in residential homes?",
+    "answers": [
+      "Open-loop system",
+      "Direct evaporative cooler",
+      "Closed-loop system",
+      "Indirect evaporative cooler"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What should be regularly cleaned or replaced in an evaporative cooler to maintain its efficiency?",
+    "answers": [
+      "The refrigerant",
+      "The cooling pads",
+      "The fan blades",
+      "The thermostat"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is a potential problem with using an evaporative cooler?",
+    "answers": [
+      "It increases indoor air pollution",
+      "It can cause an increase in humidity indoors",
+      "It requires a significant amount of refrigerant",
+      "It works only in closed environments"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How is the air circulated in an evaporative cooler?",
+    "answers": [
+      "By a heat pump",
+      "By a fan",
+      "By a compressor",
+      "By a ductless system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What maintenance task is required to prevent the growth of algae in an evaporative cooler?",
+    "answers": [
+      "Replacing the water pump",
+      "Cleaning or replacing the cooling pads regularly",
+      "Adding a dehumidifier to the system",
+      "Installing a UV light system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is an advantage of an evaporative cooler over an air conditioner?",
+    "answers": [
+      "Evaporative coolers have a higher cooling capacity",
+      "Evaporative coolers are more environmentally friendly",
+      "Evaporative coolers are better for cooling large buildings",
+      "Evaporative coolers have a lower initial cost"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the most energy-efficient cooling solution for dry, hot climates?",
+    "answers": [
+      "Refrigerant-based air conditioning",
+      "Evaporative cooling",
+      "Cooling fans",
+      "Portable air conditioning units"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does an indirect evaporative cooler work?",
+    "answers": [
+      "It cools the air directly through the cooling pads",
+      "It uses a secondary airflow system to cool the air indirectly",
+      "It relies on chemical reactions to cool the air",
+      "It uses ice to cool the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the role of the water pump in an evaporative cooler?",
+    "answers": [
+      "To circulate the cool air throughout the system",
+      "To circulate water through the cooling pads",
+      "To control the temperature of the air",
+      "To increase airflow into the cooler"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary function of water piping systems in HVAC applications?",
+    "answers": [
+      "To circulate refrigerant",
+      "To distribute heated or cooled water for heating or cooling",
+      "To remove air from the system",
+      "To circulate refrigerant and air for cooling purposes"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is commonly used for water piping in HVAC systems?",
+    "answers": [
+      "Copper",
+      "PVC",
+      "Stainless steel",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the primary concern when selecting a material for water piping systems in HVAC?",
+    "answers": [
+      "Durability and corrosion resistance",
+      "Aesthetics",
+      "Ease of installation",
+      "Availability of fittings"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the term \"head pressure\" refer to in water piping systems?",
+    "answers": [
+      "The pressure required to circulate air through the system",
+      "The pressure that is needed to move water through the piping system",
+      "The force exerted by the water on the pump",
+      "The pressure that results from gravity in open systems"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common cause of leaks in water piping systems?",
+    "answers": [
+      "Incorrect installation of the system",
+      "Corrosion of the pipes",
+      "High water pressure",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the purpose of a water pump in a hydronic heating or cooling system?",
+    "answers": [
+      "To regulate water flow",
+      "To circulate water through the pipes",
+      "To heat the water",
+      "To filter the water"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How can water piping systems be properly insulated?",
+    "answers": [
+      "Using rubber or foam insulation",
+      "By covering with a reflective metal coating",
+      "By applying a thick layer of paint",
+      "Using natural fibers such as cotton"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the effect of undersized piping in a water piping system?",
+    "answers": [
+      "Reduced water flow",
+      "Increased pressure",
+      "Increased heat transfer efficiency",
+      "Reduced water temperature"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a common method used to prevent water hammer in a piping system?",
+    "answers": [
+      "Using smaller diameter pipes",
+      "Installing water expansion tanks",
+      "Installing air chambers or arrestors",
+      "Increasing the water flow rate"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In a closed-loop water piping system, what is the purpose of a pressure relief valve?",
+    "answers": [
+      "To regulate the water flow",
+      "To ensure that the system maintains the correct temperature",
+      "To prevent the system from exceeding a safe pressure limit",
+      "To filter impurities from the water"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following is a common type of fitting used in water piping systems?",
+    "answers": [
+      "Elbows",
+      "Tees",
+      "Couplings",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the purpose of a shut-off valve in a water piping system?",
+    "answers": [
+      "To allow water to flow freely",
+      "To filter out impurities",
+      "To stop or control the flow of water",
+      "To regulate the water pressure"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical pipe material used for chilled water systems in commercial HVAC applications?",
+    "answers": [
+      "Copper",
+      "PVC",
+      "Steel",
+      "PEX"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the term for the distance water travels vertically due to the force of gravity in a piping system?",
+    "answers": [
+      "Head pressure",
+      "Static pressure",
+      "Flow rate",
+      "Dynamic pressure"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a common cause of scale buildup in water piping systems?",
+    "answers": [
+      "High water temperature",
+      "Poor water quality or high mineral content",
+      "Low water pressure",
+      "Inadequate insulation"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of a check valve in a water piping system?",
+    "answers": [
+      "To prevent backflow of water",
+      "To control the pressure of the water",
+      "To increase water flow",
+      "To regulate the temperature of the water"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the recommended method for testing a newly installed water piping system for leaks?",
+    "answers": [
+      "Perform a visual inspection only",
+      "Pressurize the system and check for leaks with soapy water",
+      "Use a thermal camera",
+      "Allow the system to run for several hours without checking"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the function of an air separator in a water piping system?",
+    "answers": [
+      "To remove air bubbles from the system",
+      "To increase water pressure",
+      "To regulate the flow of water",
+      "To filter out impurities from the water"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the most common cause of water hammer in a piping system?",
+    "answers": [
+      "Sudden changes in water flow velocity",
+      "High water pressure",
+      "Low water temperature",
+      "Excessive air in the pipes"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which of the following is a common material used for water piping systems in commercial buildings?",
+    "answers": [
+      "Polyethylene (PE)",
+      "Cross-linked polyethylene (PEX)",
+      "Copper",
+      "Aluminum"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "How can water hammer be prevented in water piping systems?",
+    "answers": [
+      "By increasing pipe diameter",
+      "By installing pressure regulators",
+      "By installing air chambers or water hammer arrestors",
+      "By using copper pipes"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary function of a pipe joint compound in water piping systems?",
+    "answers": [
+      "To lubricate the pipe threads",
+      "To prevent leaks at the joints",
+      "To remove air from the system",
+      "To increase the pressure in the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What type of water piping system is typically used for chilled water in HVAC applications?",
+    "answers": [
+      "PEX piping",
+      "CPVC piping",
+      "Steel piping",
+      "Copper piping"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What should be done if a water piping system is experiencing low water flow?",
+    "answers": [
+      "Check for blockages or clogs in the pipes",
+      "Increase the water temperature",
+      "Increase the pressure of the system",
+      "Use smaller diameter pipes"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the term \"static head\" refer to in a water piping system?",
+    "answers": [
+      "The pressure created by the weight of water in a vertical column",
+      "The water pressure that results from system resistance",
+      "The resistance to flow caused by pipe length",
+      "The temperature of the water in the system"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which of the following is a potential problem caused by improper pipe insulation in water piping systems?",
+    "answers": [
+      "Increased energy efficiency",
+      "Increased risk of pipe freezing in cold temperatures",
+      "Decreased water flow",
+      "Reduced noise levels"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main purpose of a strainer in a water piping system?",
+    "answers": [
+      "To regulate pressure",
+      "To filter out debris and contaminants from the water",
+      "To control the water flow",
+      "To increase water temperature"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What should be done to prevent corrosion in a water piping system?",
+    "answers": [
+      "Use only copper pipes",
+      "Use high-quality water treatment and corrosion inhibitors",
+      "Avoid using filters",
+      "Use only metal pipes"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical cause of water contamination in a closed-loop piping system?",
+    "answers": [
+      "Overheating of the system",
+      "Inadequate water treatment or filtration",
+      "Leaks in the system",
+      "High water flow rates"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common method for expanding water piping systems to accommodate new areas in a building?",
+    "answers": [
+      "Use flexible hoses",
+      "Add expansion loops or offsets to the system",
+      "Increase pipe diameter",
+      "Use electrical pumps for water movement"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary purpose of a fuel gas piping system in an air conditioning or refrigeration system?",
+    "answers": [
+      "To transport refrigerant to the compressor",
+      "To distribute natural gas to appliances and equipment",
+      "To ensure proper air flow through the system",
+      "To circulate coolant in the evaporator"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which material is commonly used for fuel gas piping in residential installations?",
+    "answers": [
+      "Copper",
+      "PVC",
+      "Steel",
+      "Aluminum"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the maximum pressure allowed for fuel gas piping systems in Arizona residential applications? ",
+    "answers": [
+      "2 psi",
+      "5 psi",
+      "10 psi",
+      "25 psi"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the recommended method for sealing joints in gas piping systems?",
+    "answers": [
+      "Using Teflon tape",
+      "Using pipe dope or joint compound",
+      "Welding",
+      "Tightening the threads without additional sealing"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When installing a fuel gas piping system, which of the following is a key factor in ensuring proper sizing?",
+    "answers": [
+      "The distance between the gas meter and appliances",
+      "The color of the gas pipes",
+      "The age of the building",
+      "The ambient temperature outside"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the primary hazard associated with an improperly installed fuel gas piping system?",
+    "answers": [
+      "Electrocution",
+      "Fire or explosion",
+      "Carbon monoxide poisoning",
+      "Overheating of the air conditioning system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which type of valve should be installed in the fuel gas line near an appliance for safety?",
+    "answers": [
+      "Ball valve",
+      "Gate valve",
+      "Check valve",
+      "Pressure relief valve"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the purpose of a drip leg in a gas piping system?",
+    "answers": [
+      "To prevent the flow of gas",
+      "To filter out dirt and moisture",
+      "To regulate gas pressure",
+      "To ensure proper gas flow to the appliances"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is required when installing gas piping in a trench?",
+    "answers": [
+      "Use of PVC piping",
+      "A minimum of 12 inches of soil cover",
+      "No need for a protective conduit",
+      "Installation of a gas detector"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which component is essential for shutting off the gas supply in an emergency? ",
+    "answers": [
+      "Gas meter shut-off valve",
+      "Circuit breaker",
+      "HVAC thermostat",
+      "Pressure regulator"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the correct procedure for pressure testing a gas piping system?",
+    "answers": [
+      "Use water to test for leaks",
+      "Apply the manufacturer\u2019s recommended pressure and monitor for leaks",
+      "Use compressed air to test the system",
+      "Test only with a flow meter"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "In which of the following situations should a fuel gas system be inspected immediately?",
+    "answers": [
+      "After a gas line has been installed or modified",
+      "Before painting the gas pipes",
+      "After an HVAC system is replaced",
+      "During regular cleaning and maintenance"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which of the following tools is commonly used to cut steel gas piping?",
+    "answers": [
+      "Pipe wrench",
+      "Hacksaw or pipe cutter",
+      "Torch",
+      "Hammer and chisel"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of a gas pressure regulator in a system?",
+    "answers": [
+      "To control the flow rate of gas to the appliance",
+      "To convert the fuel from liquid to gas",
+      "To maintain a safe, consistent pressure in the system",
+      "To prevent gas from flowing when not in use"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following statements is true regarding fuel gas piping system installation?",
+    "answers": [
+      "Piping can be installed without a permit if it is under 3 feet in length.",
+      "Fuel gas piping systems should only be installed by licensed professionals.",
+      "Copper piping is the preferred material for fuel gas systems.",
+      "No inspections are necessary after installation."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary function of a steam system in HVAC applications?",
+    "answers": [
+      "To provide direct cooling to the system",
+      "To transport heat to various parts of the building",
+      "To absorb heat and release it into the atmosphere",
+      "To control humidity levels in the building"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which component is used to control the pressure of steam in a boiler system?",
+    "answers": [
+      "Condenser ",
+      "Pressure relief valve",
+      "Expansion tank",
+      "Flow meter"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "In a chilled water system, what is the primary purpose of the chiller?",
+    "answers": [
+      "To increase the temperature of the water",
+      "To remove heat from the water and cool it down",
+      "To pump the water through the system",
+      "To store excess water for future use"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical temperature range for hot water used in HVAC systems?",
+    "answers": [
+      "32\u00b0F to 50\u00b0F",
+      "50\u00b0F to 80\u00b0F",
+      "80\u00b0F to 160\u00b0F",
+      "160\u00b0F to 180\u00b0F"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary purpose of a condenser in a refrigeration system?",
+    "answers": [
+      "To absorb heat from the evaporator",
+      "To convert refrigerant from a gas to a liquid",
+      "To filter impurities from the refrigerant",
+      "To regulate the temperature of the refrigerant"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which type of water is used in most HVAC cooling towers for heat rejection?",
+    "answers": [
+      "Steam",
+      "Condensing water",
+      "Potable water",
+      "Chilled water"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the primary role of an expansion tank in a hydronic heating system?",
+    "answers": [
+      "To increase system pressure",
+      "To maintain a constant flow of water",
+      "To absorb water expansion due to heating",
+      "To regulate water temperature"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does a flow switch do in a chilled water system?",
+    "answers": [
+      "It regulates the temperature of the water.",
+      "It monitors the pressure within the system.",
+      "It detects the flow of water and ensures proper circulation.",
+      "It filters impurities from the water."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical operating pressure for a chilled water system?",
+    "answers": [
+      "5-15 psi",
+      "20-50 psi ",
+      "75-100 psi",
+      "100-150 psi"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What type of system uses steam to heat water for distribution through pipes?",
+    "answers": [
+      "Hydronic heating system",
+      "Direct expansion system",
+      "Steam radiator system",
+      "Closed-loop chilled water system"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a common method for controlling the temperature in a steam heating system?",
+    "answers": [
+      "By adjusting the flow of chilled water",
+      "By regulating the flow of steam into the system",
+      "By increasing the amount of refrigerant in the system",
+      "By adjusting the pressure of condensing water"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why is it important to maintain proper water treatment in a chilled water system?",
+    "answers": [
+      "To prevent the growth of algae and bacteria",
+      "To ensure proper heat exchange",
+      "To prevent scaling and corrosion in the system",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the common use of a hot water recirculating pump in HVAC systems?",
+    "answers": [
+      "To circulate refrigerant",
+      "To maintain a constant hot water temperature",
+      "To transfer heat from one location to another",
+      "To cool the water in the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is the most common material for chilled water piping in HVAC systems?",
+    "answers": [
+      "Copper",
+      "Steel",
+      "PVC",
+      "Aluminum"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How is the temperature of condensing water typically controlled in a cooling tower?",
+    "answers": [
+      "By adjusting the pressure of the refrigerant",
+      "By increasing the flow of chilled water",
+      "By regulating the airflow through the tower",
+      "By controlling the amount of water in the tower"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of testing and balancing in HVAC systems?",
+    "answers": [
+      "To ensure the system meets the desired capacity and performance",
+      "To increase the system's energy consumption ",
+      "To replace old components with newer ones",
+      "To reduce the overall size of the system"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the term \"air balancing\" refer to in an HVAC system?",
+    "answers": [
+      "Adjusting air temperatures",
+      "Ensuring the right airflow distribution to all parts of the building",
+      "Setting the system's operating pressure",
+      "Controlling humidity levels"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What tool is commonly used to measure airflow in duct systems during air balancing?",
+    "answers": [
+      "Manometer",
+      "Thermometer",
+      "Anemometer",
+      "Volt meter"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following is a primary focus during the inspection of an air conditioning system?",
+    "answers": [
+      "Checking for refrigerant leaks and pressure levels",
+      "Replacing the compressor",
+      "Replacing air filters regularly",
+      "Installing new electrical connections"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the primary goal of a system performance test after installation?",
+    "answers": [
+      "To verify the system is delivering the required heating and cooling output",
+      "To adjust airflow through the system",
+      "To clean the condenser coils",
+      "To check for proper insulation"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What should be checked during an inspection of the HVAC duct system?",
+    "answers": [
+      "Air temperature only",
+      "Duct leakage and insulation quality",
+      "System noise level only",
+      "Voltage of the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the first step in the air balancing process?",
+    "answers": [
+      "Measuring the airflow at supply and return registers",
+      "Cleaning the air filters",
+      "Inspecting the air conditioning coils",
+      "Calculating the system's energy efficiency"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a manometer used for during the inspection of an HVAC system?",
+    "answers": [
+      "To measure airflow velocity",
+      "To measure refrigerant pressure ",
+      "To measure system temperature",
+      "To measure electrical voltage"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why is it important to check the thermostat calibration during HVAC inspections?",
+    "answers": [
+      "To ensure the thermostat is providing accurate temperature readings",
+      "To reduce the electricity bill",
+      "To increase the temperature range",
+      "To prevent the air handler from turning on"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is typically included in the performance testing of an HVAC system?",
+    "answers": [
+      "Checking the ductwork for leaks",
+      "Verifying the refrigerant charge and pressure",
+      "Cleaning the condenser coils",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What should be inspected in the air handler during an HVAC system inspection?",
+    "answers": [
+      "The condition of the evaporator coils",
+      "The location of the furnace",
+      "The quality of the refrigerant",
+      "The airflow from the registers"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which of the following should be done if an HVAC system is not providing adequate airflow?",
+    "answers": [
+      "Increase the refrigerant charge",
+      "Check for blockages or leaks in the ductwork",
+      "Reduce the airflow at the registers",
+      "Replace the compressor"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a key indicator of a poorly balanced air distribution system?",
+    "answers": [
+      "Uniform air temperature in all areas",
+      "Hot or cold spots in the building",
+      "Increased refrigerant pressure",
+      "Frequent compressor cycling"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical purpose of conducting a post-installation inspection on an HVAC system?",
+    "answers": [
+      "To verify all system components are working correctly and within specification",
+      "To clean the system",
+      "To reduce energy consumption",
+      "To update the system\u2019s warranty"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which action is typically taken during a visual inspection of an HVAC system?",
+    "answers": [
+      "Measuring refrigerant levels ",
+      "Checking for visible leaks, cracks, or corrosion",
+      "Changing air filters",
+      "Calibrating thermostats"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of a static pressure test in an HVAC system?",
+    "answers": [
+      "To check for leaks in the refrigerant lines",
+      "To ensure the ductwork is airtight",
+      "To measure airflow velocity",
+      "To check the temperature of the air"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When balancing an HVAC system, what should be adjusted if the system is not achieving the desired air volume?",
+    "answers": [
+      "The refrigerant charge",
+      "The fan speed or damper settings",
+      "The thermostat settings",
+      "The compressor pressure"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What type of testing is performed to ensure that the heating or cooling system operates within the specified temperature range?",
+    "answers": [
+      "Pressure testing",
+      "Temperature testing",
+      "Electrical testing",
+      "Airflow testing"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What should be inspected to ensure proper operation of the system\u2019s evaporator coil?",
+    "answers": [
+      "The refrigerant charge and airflow",
+      "The condition of the refrigerant lines",
+      "The system's humidity levels",
+      "The power supply to the thermostat"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Why is it important to inspect the insulation on refrigerant lines during system inspections?",
+    "answers": [
+      "To improve the system\u2019s cooling capacity",
+      "To prevent heat loss or gain and improve system efficiency",
+      "To reduce noise levels in the system",
+      "To ensure the refrigerant pressure is balanced"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When conducting a visual inspection of a system\u2019s evaporator coil, what is a common sign of poor performance?",
+    "answers": [
+      "Ice buildup on the coil",
+      "Increased refrigerant pressure",
+      "High airflow velocity",
+      "Reduced temperature differential"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the role of a pressure relief valve in an HVAC system inspection?",
+    "answers": [
+      "To maintain refrigerant flow",
+      "To prevent excessive system pressure that could cause damage ",
+      "To regulate airflow velocity",
+      "To measure system temperature"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "During an inspection, which of the following should be checked to prevent refrigerant leaks?",
+    "answers": [
+      "The fan belts and motor",
+      "The condenser coil and refrigerant lines",
+      "The thermostat calibration",
+      "The thermostat wiring"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How should the airflow be adjusted if the system is producing uneven heating or cooling throughout the building?",
+    "answers": [
+      "By adjusting the refrigerant pressure",
+      "By adjusting the return air vents",
+      "By adjusting the supply air registers and balancing dampers",
+      "By cleaning the evaporator coils"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is typically the first step in the inspection of an air conditioning system?",
+    "answers": [
+      "Checking for refrigerant leaks",
+      "Verifying the airflow across the evaporator coils",
+      "Checking the thermostat operation",
+      "Inspecting the outdoor condenser unit"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the typical method for ensuring the accuracy of airflow measurement in an HVAC system?",
+    "answers": [
+      "Using an anemometer or a flow hood",
+      "Measuring the refrigerant pressure",
+      "Inspecting the thermostat calibration",
+      "Using a multimeter"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What should be done if a system\u2019s air handling unit is producing excessive noise during operation?",
+    "answers": [
+      "Check and adjust the refrigerant charge",
+      "Inspect the air handler components, such as the blower motor and fan",
+      "Replace the air handler immediately",
+      "Increase the fan speed"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of measuring the system\u2019s total external static pressure during balancing?",
+    "answers": [
+      "To verify refrigerant levels",
+      "To ensure that the air handling system is operating efficiently",
+      "To check the condition of the thermostat",
+      "To test for duct leakage"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following can cause an HVAC system to short cycle?",
+    "answers": [
+      "Incorrect refrigerant charge ",
+      "Too high a thermostat setting",
+      "Reduced airflow over the evaporator coil",
+      "Excessive insulation in the ductwork"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the most common reason for insufficient heating in an HVAC system?",
+    "answers": [
+      "Low refrigerant charge",
+      "Insufficient airflow",
+      "High pressure in the compressor",
+      "Incorrect thermostat settings"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which factor is most important when determining the size of an air conditioning system for a residential home?",
+    "answers": [
+      "The square footage of the home",
+      "The number of windows in the home",
+      "The location and orientation of the house",
+      "The type of refrigerant used"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "When estimating the total cooling load for a building, which of the following should be considered?",
+    "answers": [
+      "The number of appliances used in the building",
+      "The insulation levels in the walls and roof",
+      "The age of the HVAC system",
+      "The color of the building's exterior"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical method used to calculate the required tonnage for an air conditioning system?",
+    "answers": [
+      "Using the 1 ton per 1000 square feet rule of thumb",
+      "Estimating based on the outdoor temperature",
+      "Using the heat gain/loss calculation",
+      "Using the system's efficiency rating"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following is an example of a load calculation method for sizing air conditioning systems?",
+    "answers": [
+      "The ASHRAE method",
+      "The rule of thumb method",
+      "The heat index method",
+      "The air velocity method"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How does the orientation of a building impact the air conditioning system's sizing?",
+    "answers": [
+      "It determines the color of the HVAC components",
+      "It affects the amount of direct sunlight exposure",
+      "It dictates the amount of insulation required",
+      "It influences the refrigerant charge"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When estimating the cooling load for a commercial building, what role does the building's occupancy play? ",
+    "answers": [
+      "It affects the ductwork size",
+      "It influences the number of windows required",
+      "It impacts the internal heat gain",
+      "It determines the refrigerant choice"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which of the following is an important consideration when estimating the required capacity for a refrigeration system?",
+    "answers": [
+      "The building's electrical load",
+      "The type of refrigerant used",
+      "The ambient temperature and humidity",
+      "The system's operational hours"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the general rule of thumb for sizing an air conditioning system based on square footage?",
+    "answers": [
+      "1 ton per 500 square feet",
+      "1 ton per 1,000 square feet",
+      "1 ton per 1,500 square feet ",
+      "1 ton per 2,000 square feet"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following factors should be considered when estimating heating and cooling loads for a multi-story building?",
+    "answers": [
+      "The number of bedrooms",
+      "The ceiling height of each floor",
+      "The presence of basements",
+      "The age of the building"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does the number of windows in a building affect the sizing of an air conditioning system?",
+    "answers": [
+      "More windows decrease the system size requirement",
+      "More windows have no effect on system sizing",
+      "More windows increase the cooling load due to solar heat gain",
+      "More windows increase the heating load"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is a common method used to estimate the cooling load in refrigeration systems for food storage?",
+    "answers": [
+      "The rule of thumb method",
+      "The cooling unit method",
+      "The cubic footage and temperature difference method",
+      "The ductwork analysis method"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the significance of \"latent heat\" in the sizing of an air conditioning system?",
+    "answers": [
+      "It affects the amount of refrigerant required",
+      "It represents the heat absorbed or released during phase changes",
+      "It increases the efficiency of the system",
+      "It determines the size of the air handler"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When performing an estimate for a new air conditioning system, what is a key factor in calculating the total system cost?",
+    "answers": [
+      "The refrigerant type",
+      "The number of outlets",
+      "The system's efficiency and components",
+      "The system's installation location"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is one of the main considerations when estimating ductwork size for an air conditioning system?",
+    "answers": [
+      "The type of refrigerant used",
+      "The total airflow required for the system",
+      "The length of the refrigerant lines",
+      "The number of vents in the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When sizing a refrigeration system for a walk-in cooler, which of the following should be considered? ",
+    "answers": [
+      "The number of employees using the cooler",
+      "The type of food stored and its heat generation",
+      "The time of day the cooler is used",
+      "The color of the cooler's walls"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of using a load calculation when sizing an air conditioning system?",
+    "answers": [
+      "To determine the energy consumption of the system",
+      "To calculate the refrigerant charge",
+      "To ensure the system provides the required heating and cooling capacity",
+      "To estimate the lifespan of the system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "When estimating the cooling load for a room, what factor would typically increase the load in the summer?",
+    "answers": [
+      "A well-insulated roof",
+      "The number of electrical appliances in use ",
+      "The size of the air conditioning system",
+      "The presence of insulated windows"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical rule of thumb for sizing the cooling capacity for a residential home?",
+    "answers": [
+      "1 ton for every 400 square feet of space",
+      "1 ton for every 500 square feet of space",
+      "1 ton for every 1,000 square feet of space",
+      "1 ton for every 1,200 square feet of space"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which factor would likely require an increase in the sizing of an air conditioning system?",
+    "answers": [
+      "Reduced ceiling height",
+      "Well-insulated walls and roof",
+      "Large windows that face the sun",
+      "Increased energy efficiency of appliances"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "When estimating the cooling load, what is the effect of poor insulation in a building?",
+    "answers": [
+      "It decreases the cooling load",
+      "It has no effect on the cooling load",
+      "It increases the cooling load",
+      "It makes the system easier to size"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What should be taken into account when determining the total heat gain for a space?",
+    "answers": [
+      "Only the size of the space",
+      "The number of people occupying the space and the equipment in use",
+      "Only the insulation material used in the building",
+      "The brand of the HVAC system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the role of duct sizing in the estimation process of an HVAC system?",
+    "answers": [
+      "To determine the capacity of the refrigerant lines",
+      "To ensure proper airflow distribution across the system",
+      "To regulate the system's energy consumption",
+      "To calculate the outdoor unit size"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does building orientation impact the cooling load estimation?",
+    "answers": [
+      "North-facing buildings require smaller systems",
+      "South-facing buildings may experience more solar heat gain",
+      "West-facing buildings reduce the need for cooling",
+      "East-facing buildings always need larger systems"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which method is commonly used for estimating refrigeration load in walk- in coolers?",
+    "answers": [
+      "The volume-based method ",
+      "The area-based method",
+      "The time-of-use method",
+      "The heat transfer method"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "When estimating the HVAC system size for a commercial space, which of the following should be accounted for in the load calculation?",
+    "answers": [
+      "The height of the building",
+      "The location of the HVAC unit",
+      "The insulation material used in the walls",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the general rule for sizing an HVAC system based on the number of occupants in a room?",
+    "answers": [
+      "1 ton of cooling for every 5 occupants",
+      "1 ton of cooling for every 10 occupants",
+      "1 ton of cooling for every 15 occupants",
+      "1 ton of cooling for every 20 occupants"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How does the type of building material affect the cooling load estimate?",
+    "answers": [
+      "Hard materials like stone will decrease the load",
+      "Softer materials like wood will decrease the load",
+      "More insulated materials decrease the load",
+      "Building materials do not affect the load calculation"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What factor should be considered when estimating the refrigerant charge for a system?",
+    "answers": [
+      "The number of windows in the building",
+      "The system's cooling capacity",
+      "The color of the building's exterior",
+      "The size of the compressor"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What role does the building\u2019s ventilation system play in sizing an HVAC system?",
+    "answers": [
+      "It increases the cooling load",
+      "It has no effect on the cooling load",
+      "It reduces the heating load",
+      "It lowers the refrigerant pressure"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "When sizing an air conditioning system for a multi-zone building, which of the following is a key factor?",
+    "answers": [
+      "The total square footage of the building",
+      "The number of HVAC units used",
+      "The independent cooling requirements of each zone",
+      "The age of the ductwork"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary reason for using a balancing valve in a water piping system?",
+    "answers": [
+      "To regulate water temperature",
+      "To control the water flow rate in individual branches",
+      "To prevent air from entering the system",
+      "To filter contaminants from the water"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What type of pipe is commonly used in hot water piping systems?",
+    "answers": [
+      "Copper",
+      "Polypropylene",
+      "Steel",
+      "Polyvinyl chloride (PV"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the function of a pump in a water piping system?",
+    "answers": [
+      "To remove debris from the water",
+      "To move water through the piping system",
+      "To increase the pressure of the water",
+      "To filter impurities from the water"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical pressure range for residential water piping systems?",
+    "answers": [
+      "0-20 psi",
+      "30-50 psi",
+      "60-80 psi",
+      "100-120 psi"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is a common issue caused by improperly sized water pipes in a building?",
+    "answers": [
+      "Increased efficiency",
+      "Reduced water flow",
+      "Low humidity levels",
+      "Increased pressure in the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which of the following is typically used to connect two pipes in a water piping system?",
+    "answers": [
+      "Elbow",
+      "Tee fitting",
+      "Coupling",
+      "Valve"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the purpose of an air vent valve in a water piping system?",
+    "answers": [
+      "To control water flow",
+      "To release trapped air from the system",
+      "To regulate pressure",
+      "To filter debris"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the recommended action if there is a noticeable water leak in a piping system?",
+    "answers": [
+      "Ignore it, as leaks are not serious",
+      "Increase the water pressure",
+      "Turn off the water supply and repair the leak immediately",
+      "Add more water to the system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the typical pipe material used for chilled water piping systems in commercial HVAC applications?",
+    "answers": [
+      "Copper",
+      "PEX",
+      "CPVC",
+      "Cast iron"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the purpose of using expansion loops in a water piping system?",
+    "answers": [
+      "To increase water pressure",
+      "To prevent pipe bursting due to thermal expansion",
+      "To improve water flow rate",
+      "To regulate the water temperature"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common method to prevent the corrosion of water pipes?",
+    "answers": [
+      "Coating pipes with paint",
+      "Using pipes made of plastic",
+      "Installing a water treatment system to prevent scaling",
+      "Using sacrificial anodes"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the main purpose of a pressure reducing valve in a water piping system?",
+    "answers": [
+      "To increase water flow",
+      "To decrease water flow",
+      "To regulate and reduce the water pressure entering the system",
+      "To filter out contaminants"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary function of a thermostatic mixing valve in a water piping system?",
+    "answers": [
+      "To control the pressure of the water",
+      "To mix hot and cold water to a set temperature",
+      "To filter the water",
+      "To regulate water flow rate"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of a sediment filter in a water piping system?",
+    "answers": [
+      "To increase water pressure",
+      "To prevent clogs in pipes",
+      "To remove large particles and debris from the water",
+      "To regulate the water flow"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the effect of high water pressure on a water piping system?",
+    "answers": [
+      "It increases water flow",
+      "It can cause leaks and pipe damage",
+      "It decreases water flow",
+      "It increases efficiency"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What type of valve is typically used to control water flow in a large piping system?",
+    "answers": [
+      "Ball valve",
+      "Gate valve",
+      "Butterfly valve",
+      "All of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is a common method of cleaning water pipes in a system to prevent scale buildup?",
+    "answers": [
+      "Using a high-pressure water jet",
+      "Increasing the water flow",
+      "Installing a filtration system",
+      "Using a chemical descaler"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the primary purpose of a flow meter in a water piping system?",
+    "answers": [
+      "To measure water temperature",
+      "To measure the flow rate of water",
+      "To control the water pressure",
+      "To filter contaminants"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the most common cause of pipe burst in a water piping system?",
+    "answers": [
+      "Overuse of the system",
+      "High water pressure or freezing of water inside the pipes",
+      "Corrosion of the pipes",
+      "Excessive sediment buildup"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is an important consideration when selecting pipe insulation for a water piping system?",
+    "answers": [
+      "The insulation's color",
+      "Its ability to prevent condensation and heat loss",
+      "The material cost only",
+      "Its size"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When calculating the cooling load for a building, what is the effect of high indoor lighting levels?",
+    "answers": [
+      "They decrease the cooling load",
+      "They have no effect on the cooling load",
+      "They increase the cooling load",
+      "They reduce the efficiency of the HVAC system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the effect of adding insulation to a building when estimating the heating and cooling load?",
+    "answers": [
+      "It increases the system size required",
+      "It reduces the system size required",
+      "It has no effect on the load calculation",
+      "It increases the energy consumption of the system"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a primary factor that determines the amount of refrigerant required for a refrigeration system? ",
+    "answers": [
+      "The volume of space being cooled",
+      "The square footage of the building",
+      "The size of the compressor",
+      "The ambient temperature"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How does the air distribution system affect the sizing of an air conditioning system?",
+    "answers": [
+      "Larger ductwork reduces the system size required",
+      "Smaller ducts increase system efficiency",
+      "The air distribution system does not affect system sizing",
+      "Properly sized ductwork ensures optimal airflow, influencing system efficiency"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "When estimating the heating load for a building, what should be considered?",
+    "answers": [
+      "The insulation of the walls and ceiling ",
+      "The number of appliances",
+      "The refrigerant type",
+      "The amount of direct sunlight"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is one of the primary reasons for using a Manual J load calculation?",
+    "answers": [
+      "To calculate the building's refrigerant requirements",
+      "To determine the airflow rate required for the building",
+      "To accurately size the heating and cooling equipment based on the building's characteristics",
+      "To select the appropriate duct size"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What role does the building\u2019s roof play when estimating the cooling load for an air conditioning system?",
+    "answers": [
+      "The type of roofing material affects the heat gain",
+      "The roof material has no effect on the load calculation",
+      "A sloped roof reduces the cooling load ",
+      "The roof only affects the heating load"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How does the level of occupancy in a building impact the cooling load estimation?",
+    "answers": [
+      "Higher occupancy increases the cooling load due to internal heat generation",
+      "Higher occupancy reduces the cooling load",
+      "Occupancy does not affect the cooling load",
+      "Occupancy only impacts the heating load"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the effect of a high outdoor temperature on the sizing of an air conditioning system?",
+    "answers": [
+      "It reduces the system size required",
+      "It has no effect on the system size",
+      "It increases the system size required",
+      "It requires more refrigerant to be used"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "When estimating the cooling load, what is the effect of high humidity on the HVAC system?",
+    "answers": [
+      "It reduces the cooling load",
+      "It has no effect on the cooling load",
+      "It increases the cooling load as the system needs to dehumidify the air",
+      "It decreases the energy efficiency of the system"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "How does the building\u2019s wall construction influence the HVAC system size?",
+    "answers": [
+      "Well-insulated walls decrease the system size requirement",
+      "Thin walls increase the system size requirement",
+      "Wall construction has no impact on system sizing",
+      "Walls made from brick require larger systems"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How does the amount of external shading, such as trees or awnings, impact the cooling load estimation?",
+    "answers": [
+      "It decreases the cooling load by reducing solar heat gain",
+      "It increases the cooling load by blocking airflow",
+      "It has no effect on the cooling load",
+      "It requires more refrigerant to maintain the temperature"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the effect of using a more efficient air conditioning system on the estimated cooling load?",
+    "answers": [
+      "It reduces the cooling load requirement",
+      "It increases the cooling load",
+      "It does not affect the cooling load",
+      "It increases the size of the ducts required"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What should be considered when estimating the HVAC system size for a building with multiple zones? ",
+    "answers": [
+      "The total square footage of all zones combined",
+      "The cooling and heating requirements of each individual zone",
+      "The number of exterior walls",
+      "The orientation of the building"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the impact of high internal heat sources, such as computer equipment or machinery, on HVAC sizing?",
+    "answers": [
+      "It decreases the cooling load",
+      "It has no effect on the system size",
+      "It increases the cooling load",
+      "It increases the system\u2019s heating capacity"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "How does the desired indoor temperature affect the air conditioning system size?",
+    "answers": [
+      "A lower indoor temperature requires a smaller system",
+      "A higher indoor temperature requires a larger system ",
+      "Desired indoor temperature does not affect system sizing",
+      "The system size is adjusted based on outdoor temperatures, not indoor temperature"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "When estimating the air conditioning system size for a building, what effect does the building\u2019s occupancy schedule have?",
+    "answers": [
+      "It does not affect the system size",
+      "Higher occupancy during peak hours requires a larger system",
+      "Lower occupancy during off-peak hours reduces the required system size",
+      "It primarily affects the heating load, not the cooling load"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How should an HVAC system be sized for a building with a large open floor plan?",
+    "answers": [
+      "It should be sized based on the building\u2019s exterior walls",
+      "The system should be larger to accommodate air distribution across a large area",
+      "The system can be smaller since the open floor plan improves airflow",
+      "The system should be sized based on the number of windows only"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the typical method for estimating the heating load in a building?",
+    "answers": [
+      "Heat loss calculation based on the building\u2019s insulation and temperature difference",
+      "Estimating based on the number of windows",
+      "Using a percentage of the cooling load",
+      "Estimating based on the building\u2019s energy consumption"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "When sizing an air conditioning system for a building, what is the role of the blower capacity?",
+    "answers": [
+      "It determines the cooling capacity of the system",
+      "It affects the airflow through the ducts",
+      "It controls the temperature of the refrigerant",
+      "It increases the system\u2019s energy efficiency"
+    ],
+    "correct": 1
+  }
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const resultEl = document.getElementById("result");
+
+function loadQuestion() {
+  answersEl.innerHTML = "";
+  const q = questions[current];
+  questionEl.textContent = `${current + 1}. ${q.question}`;
+
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.onclick = () => selectAnswer(btn, index);
+    answersEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(button, index) {
+  const correctIndex = questions[current].correct;
+  const buttons = answersEl.querySelectorAll("button");
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correctIndex) btn.classList.add("correct");
+    if (i === index && i !== correctIndex) btn.classList.add("wrong");
+  });
+
+  if (index === correctIndex) score++;
+
+  setTimeout(() => {
+    current++;
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      showResults();
+    }
+  }, 1000);
+}
+
+function showResults() {
+  document.getElementById("quiz").classList.add("hidden");
+  resultEl.classList.remove("hidden");
+  resultEl.innerHTML = `
+    <h2>Quiz Complete</h2>
+    <p>Your score: <strong>${score} / ${questions.length}</strong></p>
+    <button onclick="location.reload()">Restart Quiz</button>
+  `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
